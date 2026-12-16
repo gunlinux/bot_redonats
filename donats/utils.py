@@ -31,7 +31,7 @@ def logger_setup(name: str) -> logging.Logger:
             integrations=[
                 LoggingIntegration(
                     level=logging.INFO,  # Capture info and above as breadcrumbs
-                    event_level=logging.ERROR,  # Send records as events
+                    event_level=logging.WARNING,  # Send records as events
                 ),
             ],
         )

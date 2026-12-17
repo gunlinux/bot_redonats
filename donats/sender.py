@@ -1,7 +1,7 @@
 import logging
 from typing import Protocol
 
-from faststream.rabbit import RabbitBroker, RabbitExchange
+from faststream.nats import NatsBroker
 
 from donats.publisher import Publisher
 from donats.queue_models import FQueueEvent, FQueueMessage
@@ -21,13 +21,13 @@ class SenderProtocol(Protocol):
 class Sender(SenderProtocol):
     def __init__(
         self,
-        exchange_name: str,
-        broker: RabbitBroker | None,
+        subject_name: str,
+        broker: NatsBroker | None,
         source: str = '',
     ) -> None:
         self.publisher = (
-            Publisher(broker=broker, exchange=RabbitExchange(exchange_name))
-            if broker and exchange_name
+            Publisher(broker=broker, subject=subject_name)
+            if broker and subject_name
             else None
         )
         self.source = source

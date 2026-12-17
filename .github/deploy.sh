@@ -37,8 +37,8 @@ fi
 
 # The Docker unit reads secrets from .env on the host. The secret stays on the
 # host, never in this repo.
-if ! grep -q '^RABBIT_URL=' .env; then
-    echo "WARNING: no RABBIT_URL in .env — set it manually before the service starts." >&2
+if ! grep -q '^NATS_URL=' .env; then
+    echo "WARNING: no NATS_URL in .env — set it manually before the service starts." >&2
 fi
 
 # docker --env-file does NOT strip quotes (unlike systemd EnvironmentFile);

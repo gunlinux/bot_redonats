@@ -26,6 +26,16 @@ async def test_on_message_formats_donations_alerts_payload() -> None:
 
     sender.send_message.assert_awaited_once()
     text = sender.send_message.await_args.args[0]
-    assert 'test555' in text
-    assert '555' in text
-    assert 'RUB' in text
+    assert text == '@gunlinux test555 пожертвовал 555 RUB | test555'
+
+
+async def test_donation_renders_whole_float_amount_without_decimal() -> None:
+    sender = AsyncMock()
+    handler = DonatEventHandler(sender=sender, admin='gunlinux')
+
+    await handler.on_message({**DONATIONS_ALERTS_PAYLOAD, 'amount': 102.0})
+
+    sender.send_message.assert_awaited_once()
+    text = sender.send_message.await_args.args[0]
+    assert text == '@gunlinux test555 пожертвовал 102 RUB | test555'
+    assert '\n' not in text

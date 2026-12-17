@@ -61,8 +61,8 @@ class DonatEventHandler:
         logger.info('donat.event _donation')
         if event.user_name is None:
             event.user_name = 'anonym'
-        mssg_text = f"""@{self.admin} {event.user_name} пожертвовал
-            {event.amount} {event.currency} | {event.message}"""
+        amount = f'{event.amount:g}' if event.amount is not None else ''
+        mssg_text = f'@{self.admin} {event.user_name} пожертвовал {amount} {event.currency} | {event.message}'
         await self.chat(mssg_text)
 
     async def _follow(self, event: FQueueEvent) -> None:
